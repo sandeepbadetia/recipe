@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block start %}
+
+<div class="container mt-5">
+
+    <form class="col-6 max-auto card p-3 shadow-lg" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h2>Add Recipe</h2>
+        <hr>
+      
+
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">recipe_name</label>
+          <input type="text" class="form-control" name="recipe_name">
+          
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputPassword1" class="form-label">recipe_description</label>
+        <textarea class="form-control" name="recipe_description"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label">recipe_image</label>
+            <input type="file" name="recipe_image" class="form-control">
+          </div>
+       
+        <button type="submit" class="btn btn-success">Add Recipe</button>
+      </form>
+ 
+
+</div>
+
+<hr>
+<div class="container mt-5">
+  
+  <!-- SEARCH BAR (aligned to table left) -->
+  <form method="GET" action="" class="mb-3">
+    <div class="row">
+      <div class="col-md-4">
+        <label for="search" class="form-label">Search Food</label>
+        <div class="input-group">
+          <input type="text" name="search" class="form-control" placeholder="Enter recipe name...">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <!-- TABLE STARTS HERE -->
+  <table class="table table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Recipe Name</th>
+        <th>Recipe Description</th>
+        <th>Recipe Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for recipe in recipes %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ recipe.recipe_name }}</td>
+        <td>{{ recipe.recipe_description }}</td>
+        <td>
+          <img src="/media/{{ recipe.recipe_image }}" style="width: 100px; height: 100px; object-fit: cover;">
+        </td>
+        <td>
+          <a href="/delete-recipe/{{ recipe.id }}" class="btn btn-danger mb-1">Delete</a>
+          <a href="/update-recipe/{{ recipe.id }}" class="btn btn-success">Update</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</div>
+
+
+
+{% endblock %}
